@@ -1,0 +1,385 @@
+<style>
+#ids-design-preview {
+  color-scheme: light dark;
+  color: light-dark(#173244, #e9f0f3);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+#ids-design-preview * { box-sizing: border-box; }
+#ids-design-preview .ids-window {
+  --ids-density: 1;
+  --ids-bg: light-dark(#f2f6f8, #101920);
+  --ids-surface: light-dark(#ffffff, #19242c);
+  --ids-surface-2: light-dark(#eaf1f4, #202d36);
+  --ids-ink: light-dark(#173244, #e9f0f3);
+  --ids-muted: light-dark(#587080, #a9bac4);
+  --ids-line: light-dark(#d9e3e8, #34434c);
+  --ids-accent: #0a806b;
+  --ids-blue: light-dark(#477fa4, #87b9d8);
+  --ids-warn: light-dark(#b87923, #e5b45e);
+  color: var(--ids-ink);
+  background: var(--ids-bg);
+  border: 1px solid var(--ids-line);
+  border-radius: 15px;
+  min-height: 490px;
+  overflow: hidden;
+  font-size: 13px;
+}
+#ids-design-preview .ids-app {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  min-height: 490px;
+}
+#ids-design-preview .ids-sidebar {
+  padding: calc(19px * var(--ids-density)) 14px;
+  background: light-dark(#153345, #0a171e);
+  color: light-dark(#f4f8fa, #edf4f6);
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+#ids-design-preview .ids-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+#ids-design-preview .ids-mark {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--ids-accent);
+  border-radius: 9px;
+  font-weight: 500;
+}
+#ids-design-preview .ids-nav {
+  display: grid;
+  gap: 5px;
+}
+#ids-design-preview .ids-nav span {
+  padding: 9px 10px;
+  color: light-dark(#c5d4db, #bdcbd1);
+  border-radius: 7px;
+}
+#ids-design-preview .ids-nav .current {
+  color: #fff;
+  background: var(--ids-accent);
+}
+#ids-design-preview .ids-side-note {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff30;
+  color: light-dark(#cad8de, #b8c8cf);
+  line-height: 1.6;
+}
+#ids-design-preview .ids-main {
+  min-width: 0;
+  padding: calc(20px * var(--ids-density));
+}
+#ids-design-preview .ids-topbar,
+#ids-design-preview .ids-row,
+#ids-design-preview .ids-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#ids-design-preview .ids-topbar {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--ids-line);
+  color: var(--ids-muted);
+  font-size: 11px;
+}
+#ids-design-preview .ids-status { color: var(--ids-accent); font-weight: 500; }
+#ids-design-preview h1,
+#ids-design-preview h2,
+#ids-design-preview h3,
+#ids-design-preview p { margin: 0; }
+#ids-design-preview h1 { font-size: 23px; font-weight: 500; letter-spacing: -.03em; }
+#ids-design-preview h2 { font-size: 16px; font-weight: 500; }
+#ids-design-preview h3 { font-size: 13px; font-weight: 500; }
+#ids-design-preview .ids-heading { margin: 19px 0 14px; }
+#ids-design-preview .ids-muted { color: var(--ids-muted); }
+#ids-design-preview .ids-small { color: var(--ids-muted); font-size: 11px; }
+#ids-design-preview .ids-grid-3,
+#ids-design-preview .ids-grid-4 {
+  display: grid;
+  gap: calc(9px * var(--ids-density));
+}
+#ids-design-preview .ids-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#ids-design-preview .ids-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#ids-design-preview .ids-panel,
+#ids-design-preview .ids-stat {
+  min-width: 0;
+  padding: calc(13px * var(--ids-density));
+  background: var(--ids-surface);
+  border: 1px solid var(--ids-line);
+  border-radius: 10px;
+}
+#ids-design-preview .ids-stat-label { color: var(--ids-muted); font-size: 11px; }
+#ids-design-preview .ids-stat-value {
+  display: block;
+  margin-top: 5px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+#ids-design-preview .ids-stat-context { display: block; margin-top: 3px; color: var(--ids-muted); font-size: 11px; }
+#ids-design-preview .ids-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: calc(10px * var(--ids-density));
+  margin-top: 10px;
+}
+#ids-design-preview .ids-panel-head { margin-bottom: 11px; }
+#ids-design-preview .ids-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ids-ink);
+  font-size: 11px;
+  text-align: left;
+}
+#ids-design-preview .ids-table th,
+#ids-design-preview .ids-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--ids-line);
+}
+#ids-design-preview .ids-table th { color: var(--ids-muted); font-weight: 500; }
+#ids-design-preview .ids-button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 12px;
+  background: var(--ids-accent);
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+}
+#ids-design-preview .ids-badge {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: light-dark(#e4f3ee, #173a32);
+  color: var(--ids-accent);
+  font-size: 11px;
+}
+#ids-design-preview .ids-bars { display: grid; gap: 9px; }
+#ids-design-preview .ids-bar-row {
+  display: grid;
+  grid-template-columns: minmax(105px, 1fr) minmax(80px, 1.5fr);
+  align-items: center;
+  gap: 8px;
+  color: var(--ids-muted);
+  font-size: 11px;
+}
+#ids-design-preview .ids-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--ids-surface-2);
+}
+#ids-design-preview .ids-fill { height: 100%; border-radius: inherit; background: var(--ids-accent); }
+#ids-design-preview .ids-fill.blue { background: var(--ids-blue); }
+#ids-design-preview .ids-stepper {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin: 14px 0;
+}
+#ids-design-preview .ids-step {
+  padding: 8px 6px;
+  background: var(--ids-surface-2);
+  border-radius: 7px;
+  color: var(--ids-muted);
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+}
+#ids-design-preview .ids-step b { display: block; margin-bottom: 3px; color: var(--ids-ink); font-size: 11px; font-weight: 500; }
+#ids-design-preview .ids-upload {
+  min-height: 145px;
+  display: grid;
+  place-content: center;
+  gap: 7px;
+  border: 1px dashed var(--ids-accent);
+  border-radius: 10px;
+  background: light-dark(#f4fbf8, #142721);
+  text-align: center;
+}
+#ids-design-preview .ids-upload strong { font-weight: 500; }
+#ids-design-preview .ids-choice-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+#ids-design-preview .ids-choice {
+  padding: 8px 10px;
+  border: 1px solid var(--ids-line);
+  border-radius: 7px;
+  background: var(--ids-surface);
+  color: var(--ids-ink);
+  font: inherit;
+  font-size: 11px;
+}
+#ids-design-preview .ids-choice.selected { border-color: var(--ids-accent); background: light-dark(#e4f3ee, #173a32); }
+#ids-design-preview .ids-feature-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+#ids-design-preview .ids-chip {
+  padding: 6px 8px;
+  border-radius: 20px;
+  background: var(--ids-surface-2);
+  color: var(--ids-muted);
+  font-size: 11px;
+}
+#ids-design-preview .ids-scoreline {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+#ids-design-preview .ids-big-score { color: var(--ids-accent); font-size: 34px; font-weight: 500; letter-spacing: -.04em; }
+#ids-design-preview .ids-callout {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--ids-accent);
+  background: var(--ids-surface-2);
+  color: var(--ids-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+#ids-design-preview .ids-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#ids-design-preview .ids-run { color: var(--ids-muted); font-size: 11px; }
+@media (max-width: 680px) {
+  #ids-design-preview .ids-app { grid-template-columns: 1fr; }
+  #ids-design-preview .ids-sidebar { gap: 10px; padding: 12px; }
+  #ids-design-preview .ids-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #ids-design-preview .ids-nav span { text-align: center; padding: 8px 4px; font-size: 11px; }
+  #ids-design-preview .ids-side-note { display: none; }
+  #ids-design-preview .ids-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ids-design-preview .ids-lower { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  #ids-design-preview .ids-grid-3 { grid-template-columns: 1fr; }
+  #ids-design-preview .ids-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ids-design-preview .ids-title-row { align-items: start; flex-direction: column; }
+  #ids-design-preview .ids-main { padding: 12px; }
+}
+</style>
+
+<div class="viz-carousel" id="ids-design-preview" aria-label="Enhanced IDS dashboard design options">
+  <section data-variant="SOC Console" aria-label="SOC console dashboard">
+    <div class="ids-window ids-app">
+      <aside class="ids-sidebar">
+        <div class="ids-brand"><span class="ids-mark" aria-hidden="true">ID</span><span>ENHANCED IDS</span></div>
+        <div class="ids-small">SECURITY WORKSPACE</div>
+        <nav class="ids-nav" aria-label="SOC console pages">
+          <span class="current">Overview</span><span>Traffic scan</span><span>Model runs</span>
+        </nav>
+        <div class="ids-side-note">CICIDS 2017<br>Local model ready</div>
+      </aside>
+      <main class="ids-main">
+        <div class="ids-topbar"><span>SECURITY OPERATIONS / OVERVIEW</span><span class="ids-status">● Model ready</span></div>
+        <div class="ids-title-row ids-heading"><div><h1>Traffic overview</h1><div class="ids-small">Saved run · 50,000 sampled flows · 500 epochs</div></div><button class="ids-button" type="button">Analyze CSV</button></div>
+        <div class="ids-grid-3">
+          <div class="ids-stat"><span class="ids-stat-label">Test accuracy</span><strong class="ids-stat-value">95.71%</strong><span class="ids-stat-context">7,500 held-out rows</span></div>
+          <div class="ids-stat"><span class="ids-stat-label">Anomaly recall</span><strong class="ids-stat-value">96.35%</strong><span class="ids-stat-context">detected attack flows</span></div>
+          <div class="ids-stat"><span class="ids-stat-label">Features selected</span><strong class="ids-stat-value">30 / 78</strong><span class="ids-stat-context">MVO feature selection</span></div>
+        </div>
+        <div class="ids-lower">
+          <section class="ids-panel"><div class="ids-row ids-panel-head"><h3>Test-set confusion matrix</h3><span class="ids-badge">Held-out test</span></div>
+            <table class="ids-table"><thead><tr><th></th><th>Pred. normal</th><th>Pred. anomaly</th></tr></thead><tbody>
+              <tr><th>Actual normal</th><td>3,565</td><td>185</td></tr><tr><th>Actual anomaly</th><td>137</td><td>3,613</td></tr>
+            </tbody></table>
+          </section>
+          <section class="ids-panel"><div class="ids-panel-head"><h3>Top SHAP signal</h3><div class="ids-small">Global feature importance</div></div>
+            <div class="ids-bars"><div class="ids-bar-row"><span>Avg Fwd Segment Size</span><div class="ids-track"><div class="ids-fill" style="width:100%"></div></div></div>
+              <div class="ids-bar-row"><span>Bwd Packet Length Max</span><div class="ids-track"><div class="ids-fill blue" style="width:65%"></div></div></div>
+              <div class="ids-bar-row"><span>Bwd Packets/s</span><div class="ids-track"><div class="ids-fill blue" style="width:62%"></div></div></div></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <section data-variant="Research Studio" aria-label="Research studio dashboard" hidden>
+    <div class="ids-window ids-app">
+      <aside class="ids-sidebar">
+        <div class="ids-brand"><span class="ids-mark" aria-hidden="true">ID</span><span>ENHANCED IDS</span></div>
+        <div class="ids-small">EXPERIMENT WORKSPACE</div>
+        <nav class="ids-nav" aria-label="Research studio pages">
+          <span>Pipeline</span><span class="current">Evaluation</span><span>Explainability</span>
+        </nav>
+        <div class="ids-side-note">Run<br>run_20261202_151259</div>
+      </aside>
+      <main class="ids-main">
+        <div class="ids-topbar"><span>RESEARCH VIEW / CICIDS 2017</span><span class="ids-run">50,000 rows · stratified split</span></div>
+        <div class="ids-heading"><h1>Experiment results</h1><div class="ids-small">Model performance on the held-out test partition</div></div>
+        <div class="ids-stepper" aria-label="Project method steps">
+          <div class="ids-step"><b>01</b>Mean-range<br>normalization</div><div class="ids-step"><b>02</b>MVO feature<br>selection</div>
+          <div class="ids-step"><b>03</b>CNN-BiGRU<br>attention</div><div class="ids-step"><b>04</b>ALO tuning</div><div class="ids-step"><b>05</b>SHAP insight</div>
+        </div>
+        <div class="ids-lower">
+          <section class="ids-panel"><div class="ids-panel-head"><h3>Evaluation metrics</h3><div class="ids-small">Positive class: Anomaly</div></div>
+            <div class="ids-bars">
+              <div class="ids-bar-row"><span>Accuracy · 95.71%</span><div class="ids-track"><div class="ids-fill" style="width:95.71%"></div></div></div>
+              <div class="ids-bar-row"><span>Precision · 95.13%</span><div class="ids-track"><div class="ids-fill blue" style="width:95.13%"></div></div></div>
+              <div class="ids-bar-row"><span>Recall · 96.35%</span><div class="ids-track"><div class="ids-fill" style="width:96.35%"></div></div></div>
+              <div class="ids-bar-row"><span>F1 score · 95.73%</span><div class="ids-track"><div class="ids-fill blue" style="width:95.73%"></div></div></div>
+            </div>
+            <div class="ids-callout">Use the classification report’s macro average when comparing precision, recall, or F1 with the paper’s average row.</div>
+          </section>
+          <section class="ids-panel"><div class="ids-panel-head"><h3>Run configuration</h3></div>
+            <table class="ids-table"><tbody><tr><th>Input features</th><td>78</td></tr><tr><th>Selected features</th><td>30</td></tr><tr><th>Training rows</th><td>35,000</td></tr><tr><th>Validation rows</th><td>7,500</td></tr><tr><th>Test rows</th><td>7,500</td></tr><tr><th>Epochs completed</th><td>500</td></tr></tbody></table>
+          </section>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <section data-variant="Demo First" aria-label="Demo-first dashboard" hidden>
+    <div class="ids-window ids-app">
+      <aside class="ids-sidebar">
+        <div class="ids-brand"><span class="ids-mark" aria-hidden="true">ID</span><span>ENHANCED IDS</span></div>
+        <div class="ids-small">TRAFFIC ANALYSIS</div>
+        <nav class="ids-nav" aria-label="Demo dashboard pages">
+          <span>Overview</span><span class="current">Analyze CSV</span><span>Saved results</span>
+        </nav>
+        <div class="ids-side-note">Runs locally<br>on your computer</div>
+      </aside>
+      <main class="ids-main">
+        <div class="ids-topbar"><span>ANALYZE / CICIDS FEATURE CSV</span><span class="ids-status">● Local model</span></div>
+        <div class="ids-heading"><h1>Scan a traffic file</h1><div class="ids-small">Choose a CICIDS CSV and review Normal / Anomaly predictions.</div></div>
+        <div class="ids-lower">
+          <section class="ids-panel">
+            <div class="ids-panel-head"><h3>Upload traffic data</h3><div class="ids-small">CSV · CICIDS feature columns</div></div>
+            <div class="ids-upload"><strong>Choose a CSV file</strong><span class="ids-small">Drop a file here or browse your computer</span></div>
+            <div class="ids-choice-row"><span class="ids-choice selected">Quick preview · first 10,000 rows</span><span class="ids-choice">Entire file</span></div>
+            <div class="ids-row" style="margin-top:14px"><span class="ids-small">Saved model: 500 epochs · 30 features</span><button class="ids-button" type="button">Analyze traffic →</button></div>
+          </section>
+          <section class="ids-panel">
+            <div class="ids-panel-head"><h3>Model snapshot</h3><div class="ids-small">Held-out test results</div></div>
+            <div class="ids-scoreline"><strong class="ids-big-score">95.71%</strong><span class="ids-small">accuracy</span></div>
+            <div class="ids-feature-list"><span class="ids-chip">Precision 95.13%</span><span class="ids-chip">Recall 96.35%</span><span class="ids-chip">F1 95.73%</span></div>
+            <div class="ids-callout">A CSV with a label column can also be evaluated. Use rows not included in training for a meaningful score.</div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </section>
+</div>
+
+<script>
+const idsPreview = document.getElementById("ids-design-preview");
+if (idsPreview && globalThis.Tweak) {
+  idsPreview.querySelectorAll("[data-variant] .ids-window").forEach((windowView) => {
+    const state = { density: 1 };
+    const renderDensity = () => windowView.style.setProperty("--ids-density", state.density);
+    renderDensity();
+    const tweak = new Tweak({ container: windowView, onChange: renderDensity });
+    tweak.addSlider(state, "density", {
+      label: "Panel spacing",
+      min: 0.8,
+      max: 1.2,
+      step: 0.1,
+      unit: "×",
+      reference: "--ids-density"
+    });
+  });
+}
+</script>
